@@ -23,6 +23,7 @@
         <a class="button" href="tel:+19394997942"><span aria-hidden="true">☎</span> Call</a>
         <a class="button" href="mailto:accesoyrecreo@gmail.com"><span aria-hidden="true">✉</span> Email</a>
         <a class="button" href="https://instagram.com/accesoyrecreo" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
+        <a class="button" href="AccesoYRecreo.apk" download><span aria-hidden="true">↓</span> Download Android APK</a>
       </div>
       <section class="qr-section" aria-labelledby="qr-title">
         <h2 id="qr-title">Share my card</h2>
@@ -40,7 +41,9 @@
     </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
-      const pageUrl = window.location.href;
+      const pageUrl = window.location.protocol === "file:"
+        ? "https://accesoyrecreo.github.io/businesscard/"
+        : window.location.href;
       const qrContainer = document.getElementById("qrcode");
       if (window.QRCode) {
         qrContainer.innerHTML = "";

@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.accesoyrecreo.card'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.accesoyrecreo.card'
+        minSdk 23
+        targetSdk 32
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir "$buildDir/generated/cardAssets"
+        }
+    }
+}
+
+tasks.register('prepareCardAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'style.css', 'logo.jpeg', 'photo.jpeg', 'andreinahidalgo.vcf'
+    }
+    into "$buildDir/generated/cardAssets"
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('prepareCardAssets')
+}
