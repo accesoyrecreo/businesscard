@@ -3,12 +3,11 @@
 body { margin:0; min-height:100vh; padding:28px 16px; display:grid; place-items:center; background:radial-gradient(ellipse at top, #1c3144 0%, var(--bg) 60%); color:var(--text); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 .card { width:min(100%, 440px); overflow:hidden; border:1px solid var(--line); border-radius:28px; background:rgba(18,29,46,.96); box-shadow:0 24px 80px #0005; padding:26px; }
 .topline { display:flex; justify-content:space-between; align-items:center; }
-.mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:var(--green); color:#062016; font-weight:900; font-size:20px; }
-.mark span { color:#fff; }
+.brand-logo { display:block; width:54px; height:54px; border-radius:14px; background:#fff; object-fit:contain; }
 .eyebrow { font-size:11px; letter-spacing:.16em; font-weight:750; color:var(--muted); }
 .green { color:var(--green); margin:24px 0 8px; }
 .profile { text-align:center; padding:12px 0 6px; }
-.avatar { width:92px; height:92px; margin:12px auto 0; display:grid; place-items:center; border-radius:50%; border:3px solid var(--green); background:linear-gradient(145deg,#253d50,#0b1220); color:var(--green); font-weight:800; font-size:26px; letter-spacing:.04em; }
+.avatar { width:92px; height:92px; margin:12px auto 0; display:block; border:3px solid var(--green); border-radius:50%; object-fit:cover; }
 h1 { margin:4px 0; font-size:clamp(28px,7vw,36px); line-height:1.15; letter-spacing:-.04em; }
 .role { color:var(--muted); margin:8px 0; }
 .role strong { color:var(--text); }
