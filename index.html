@@ -23,7 +23,6 @@
         <a class="button" href="tel:+19394997942"><span aria-hidden="true">☎</span> Call</a>
         <a class="button" href="mailto:accesoyrecreo@gmail.com"><span aria-hidden="true">✉</span> Email</a>
         <a class="button" href="https://instagram.com/accesoyrecreo" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
-        <a class="button" href="AccesoYRecreo.apk" download><span aria-hidden="true">↓</span> Download Android APK</a>
       </div>
       <section class="qr-section" aria-labelledby="qr-title">
         <h2 id="qr-title">Share my card</h2>
@@ -33,6 +32,8 @@
         </div>
         <button class="button copy" id="copy-link" type="button">Copy card link</button>
         <p id="copy-status" class="status" aria-live="polite"></p>
+        <button class="button nfc" id="write-nfc" type="button" hidden>Write card to NFC tag</button>
+        <p id="nfc-status" class="status nfc-status" aria-live="polite">NFC writing is available in supported Android browsers over HTTPS.</p>
       </section>
       <footer>
         <p>Built for accessible connection.</p>
@@ -58,6 +59,30 @@
           status.textContent = "Copy unavailable here. You can copy the URL from your browser's address bar.";
         }
       });
+
+      const nfcButton = document.getElementById("write-nfc");
+      const nfcStatus = document.getElementById("nfc-status");
+      if ("NDEFReader" in window && window.isSecureContext) {
+        nfcButton.hidden = false;
+        nfcButton.addEventListener("click", async () => {
+          nfcStatus.textContent = "Ready. Hold a writable NFC tag near your phone. Writing replaces its current contents.";
+          try {
+            const ndef = new NDEFReader();
+            await ndef.write({ records: [{ recordType: "url", data: pageUrl }] });
+            nfcStatus.textContent = "NFC tag written. Tap it with a phone to open this card.";
+          } catch (error) {
+            if (error.name === "NotAllowedError") {
+              nfcStatus.textContent = "NFC access was denied. Allow NFC access and try again.";
+            } else if (error.name === "NotSupportedError") {
+              nfcStatus.textContent = "This device or NFC tag cannot write this card link.";
+            } else if (error.name === "AbortError") {
+              nfcStatus.textContent = "NFC writing was canceled. Hold the tag near your phone and try again.";
+            } else {
+              nfcStatus.textContent = "Could not write the NFC tag. Make sure NFC is enabled and try again.";
+            }
+          }
+        });
+      }
     </script>
   </body>
 </html>
